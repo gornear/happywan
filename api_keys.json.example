@@ -1,0 +1,8 @@
+[
+  {
+    "customName": "Bailian-Main",
+    "apiKey": "your-dashscope-api-key-here",
+    "workspaceId": "your-workspace-id",
+    "region": "cn-beijing"
+  }
+]
