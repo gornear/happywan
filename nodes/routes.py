@@ -27,6 +27,24 @@ async def handle_config(request: web.Request) -> web.Response:
     return web.json_response(_config_payload())
 
 
+async def _models_payload(api_key_name: str) -> dict:
+    """Return the text and vision models for the model picker."""
+    creds = config.get_credentials(api_key_name)
+    models = await client.list_models(
+        creds["apiKey"], creds["workspaceId"], creds["region"], capabilities=["TG", "VU"]
+    )
+    return {"items": models}
+
+
+async def handle_models(request: web.Request) -> web.Response:
+    api_key_name = request.query.get("api_key_name", "")
+    try:
+        payload = await _models_payload(api_key_name)
+    except (config.ConfigError, client.HappyWanError) as exc:
+        return _error(str(exc))
+    return web.json_response(payload)
+
+
 async def handle_tasks(request: web.Request) -> web.Response:
     api_key_name = request.query.get("api_key_name", "")
     params: dict[str, object] = {}
@@ -61,6 +79,7 @@ def register_routes() -> None:
 
     routes = PromptServer.instance.routes  # noqa: F841 - fails fast if no server
     routes.get("/happywan/config")(handle_config)
+    routes.get("/happywan/models")(handle_models)
     routes.get("/happywan/tasks")(handle_tasks)
     routes.post("/happywan/tasks/{task_id}/cancel")(handle_cancel)
     LOGGER.info("[HappyWan] registered HTTP routes")
