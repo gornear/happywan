@@ -632,7 +632,7 @@
         "Node name for S&R": "ArkSD_LoadImage"
       },
       "widgets_values": [
-        "C1-B.png",
+        "",
         "",
         "",
         true,
@@ -640,7 +640,7 @@
         ""
       ],
       "widgets_values_named": {
-        "image": "C1-B.png",
+        "image": "",
         "arksd_load_folder": "",
         "location": "",
         "recursive": true,
@@ -721,11 +721,11 @@
         "Node name for S&R": "LoadAudio"
       },
       "widgets_values": [
-        "20261020-熊健原声.wav",
+        "",
         ""
       ],
       "widgets_values_named": {
-        "audio": "20261020-熊健原声.wav",
+        "audio": "",
         "upload": ""
       }
     },
