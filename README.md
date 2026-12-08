@@ -14,6 +14,9 @@ HappyWan 支持文生视频、图生视频（首帧 / 尾帧 / 首尾帧）、�
 > 结果。**HappyWan Task List** 节点在 ComfyUI 队列之外直接通过 HTTP 浏览、
 > 自动刷新并取消排队中的任务，生成期间也能用。
 
+## 预览
+![preview](img/example.jpg)
+
 ## 功能
 
 - **HappyWan Text to Video**：文生视频

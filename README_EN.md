@@ -17,6 +17,9 @@ videos, 10 audios).
 > browses, auto-refreshes, and cancels queued tasks over HTTP, outside the
 > ComfyUI queue, so it keeps working while a generation is running.
 
+## Preview
+![preview](img/example.jpg)
+
 ## Features
 
 - **HappyWan Text to Video**: generate from a text prompt
