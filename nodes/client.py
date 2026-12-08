@@ -17,6 +17,8 @@ LOGGER = logging.getLogger("happywan")
 
 CREATE_PATH = "/api/v1/services/aigc/video-generation/video-synthesis"
 TASKS_PATH = "/api/v1/tasks"
+CHAT_PATH = "/compatible-mode/v1/chat/completions"
+MODELS_PATH = "/api/v1/models"
 
 # Per-request timeout. The read timeout only covers a single HTTP round trip;
 # the overall wait for a video is bounded by the node's `timeout` parameter.
@@ -187,3 +189,36 @@ async def download_video(url: str) -> bytes:
     if response.status_code >= 400:
         raise HappyWanError("DownloadError", f"Download {url} returned HTTP {response.status_code}")
     return response.content
+
+
+async def chat_completions(
+    api_key: str, workspace_id: str, region: str, body: dict, timeout: float
+) -> str:
+    """Call the OpenAI-compatible chat completions endpoint and return the text."""
+    url = f"{base_url(workspace_id, region)}{CHAT_PATH}"
+    request_timeout = httpx.Timeout(connect=10.0, read=timeout, write=60.0, pool=10.0)
+    async with httpx.AsyncClient(timeout=request_timeout) as http:
+        try:
+            response = await http.post(url, headers=_headers(api_key), json=body)
+        except httpx.HTTPError as exc:
+            raise HappyWanError("NetworkError", f"POST {url} failed: {exc}") from exc
+    if response.status_code >= 400:
+        try:
+            payload = response.json()
+        except ValueError:
+            payload = {"error": {"code": f"HTTP{response.status_code}", "message": response.text}}
+        raise HappyWanError.from_response(response.status_code, payload)
+    payload = response.json()
+    try:
+        text = payload["choices"][0]["message"]["content"]
+    except (KeyError, IndexError, TypeError) as exc:
+        raise HappyWanError("MissingContent", f"Chat response had no message content: {payload}") from exc
+    LOGGER.info("[HappyWan] chat returned %d characters", len(text or ""))
+    return text
+
+
+async def list_models(api_key: str, workspace_id: str, region: str, **params) -> list[dict]:
+    """Return the models the API lists for the given filters."""
+    url = f"{base_url(workspace_id, region)}{MODELS_PATH}"
+    payload = await _request("GET", url, api_key, params=params)
+    return payload.get("output", {}).get("models", [])
