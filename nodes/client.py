@@ -218,7 +218,24 @@ async def chat_completions(
 
 
 async def list_models(api_key: str, workspace_id: str, region: str, **params) -> list[dict]:
-    """Return the models the API lists for the given filters."""
+    """Return every model the API lists for the given filters.
+
+    The API pages at 20 by default, so this walks the pages until it has
+    collected ``output.total`` models. Without this, third-party models such as
+    DeepSeek, which sit past the first page, would never appear.
+    """
     url = f"{base_url(workspace_id, region)}{MODELS_PATH}"
-    payload = await _request("GET", url, api_key, params=params)
-    return payload.get("output", {}).get("models", [])
+    page_size = 100
+    page_no = 1
+    models: list[dict] = []
+    while True:
+        payload = await _request(
+            "GET", url, api_key, params={**params, "page_no": page_no, "page_size": page_size}
+        )
+        output = payload.get("output") or {}
+        models.extend(output.get("models") or [])
+        total = output.get("total")
+        if not total or len(models) >= int(total):
+            break
+        page_no += 1
+    return models

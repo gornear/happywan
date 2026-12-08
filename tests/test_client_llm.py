@@ -73,3 +73,36 @@ def test_list_models_returns_output_models(monkeypatch):
     monkeypatch.setattr(httpx, "AsyncClient", lambda **kw: FakeClient())
     models = asyncio.run(client.list_models("k", "ws", "cn-beijing", capabilities=["TG", "VU"]))
     assert models == [{"model": "qwen3.8-max"}]
+
+
+def test_list_models_pages_through_all_results(monkeypatch):
+    import httpx
+
+    pages = [
+        {"output": {"total": 3, "models": [{"model": "a"}, {"model": "b"}]}},
+        {"output": {"total": 3, "models": [{"model": "c"}]}},
+    ]
+    calls = {"n": 0}
+
+    class FakeResponse:
+        status_code = 200
+        content = b"{}"
+        def __init__(self, payload):
+            self._payload = payload
+        def json(self):
+            return self._payload
+
+    class FakeClient:
+        async def __aenter__(self):
+            return self
+        async def __aexit__(self, *a):
+            return False
+        async def request(self, method, url, headers=None, params=None):
+            payload = pages[calls["n"]]
+            calls["n"] += 1
+            return FakeResponse(payload)
+
+    monkeypatch.setattr(httpx, "AsyncClient", lambda **kw: FakeClient())
+    models = asyncio.run(client.list_models("k", "ws", "cn-beijing", capabilities=["TG", "VU"]))
+    assert [m["model"] for m in models] == ["a", "b", "c"]
+    assert calls["n"] == 2
