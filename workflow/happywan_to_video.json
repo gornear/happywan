@@ -2,7 +2,7 @@
   "id": "3c97a2ab-9505-46e9-9e1d-170ef85ee173",
   "revision": 0,
   "last_node_id": 34,
-  "last_link_id": 22,
+  "last_link_id": 23,
   "nodes": [
     {
       "id": 5,
@@ -235,7 +235,7 @@
       ],
       "size": [
         427.97110471937475,
-        496
+        536
       ],
       "flags": {},
       "order": 12,
@@ -260,6 +260,12 @@
           "link": null
         },
         {
+          "name": "reference_images.reference_image_3",
+          "shape": 7,
+          "type": "IMAGE,STRING",
+          "link": null
+        },
+        {
           "name": "reference_videos.reference_video_0",
           "shape": 7,
           "type": "VIDEO,STRING",
@@ -267,6 +273,12 @@
         },
         {
           "name": "reference_videos.reference_video_1",
+          "shape": 7,
+          "type": "VIDEO,STRING",
+          "link": null
+        },
+        {
+          "name": "reference_videos.reference_video_2",
           "shape": 7,
           "type": "VIDEO,STRING",
           "link": null
@@ -377,7 +389,7 @@
         "This workflow uses three nodes from comfyui-arksd (a separate custom node pack):\nArkSD_LoadImage, ArkSD_SaveVideo, and ArkSD_Texts.\n\nYou have two options:\n1. Install comfyui-arksd: https://github.com/gornear/comfyui-arksd\n2. Replace them with built-in ComfyUI nodes:\n   - ArkSD_LoadImage  -> LoadImage\n   - ArkSD_SaveVideo  -> SaveVideo / SaveWEBM\n   - ArkSD_Texts      -> a text concatenate node (it joins several text inputs into one)\n\nThe HappyWan nodes themselves need no other custom node pack."
       ],
       "widgets_values_named": {
-        "text": "ArkSD node is other custom nodes\nhttps://github.com/gornear/comfyui-arksd.git\nYou can use comfyui node to save video."
+        "text": "This workflow uses three nodes from comfyui-arksd (a separate custom node pack):\nArkSD_LoadImage, ArkSD_SaveVideo, and ArkSD_Texts.\n\nYou have two options:\n1. Install comfyui-arksd: https://github.com/gornear/comfyui-arksd\n2. Replace them with built-in ComfyUI nodes:\n   - ArkSD_LoadImage  -> LoadImage\n   - ArkSD_SaveVideo  -> SaveVideo / SaveWEBM\n   - ArkSD_Texts      -> a text concatenate node (it joins several text inputs into one)\n\nThe HappyWan nodes themselves need no other custom node pack."
       },
       "color": "#322",
       "bgcolor": "#533"
@@ -391,7 +403,7 @@
       ],
       "size": [
         400,
-        430
+        484
       ],
       "flags": {},
       "order": 10,
@@ -404,12 +416,12 @@
           "link": null
         },
         {
-          "name": "model",
+          "name": "system_prompt",
           "type": "STRING",
           "widget": {
-            "name": "model"
+            "name": "system_prompt"
           },
-          "link": 16
+          "link": 23
         },
         {
           "name": "prompt",
@@ -531,7 +543,7 @@
           "name": "STRING",
           "type": "STRING",
           "links": [
-            16
+            23
           ]
         }
       ],
@@ -756,6 +768,14 @@
   ],
   "links": [
     [
+      14,
+      23,
+      0,
+      24,
+      0,
+      "STRING"
+    ],
+    [
       12,
       18,
       0,
@@ -796,30 +816,6 @@
       "STRING"
     ],
     [
-      14,
-      23,
-      0,
-      24,
-      0,
-      "STRING"
-    ],
-    [
-      15,
-      27,
-      0,
-      23,
-      2,
-      "STRING"
-    ],
-    [
-      16,
-      26,
-      0,
-      23,
-      1,
-      "STRING"
-    ],
-    [
       17,
       29,
       0,
@@ -840,7 +836,7 @@
       34,
       0,
       18,
-      3,
+      4,
       "STRING"
     ],
     [
@@ -848,7 +844,7 @@
       31,
       0,
       18,
-      5,
+      7,
       "AUDIO"
     ],
     [
@@ -856,7 +852,23 @@
       24,
       0,
       18,
-      7,
+      9,
+      "STRING"
+    ],
+    [
+      15,
+      27,
+      0,
+      23,
+      2,
+      "STRING"
+    ],
+    [
+      23,
+      26,
+      0,
+      23,
+      1,
       "STRING"
     ]
   ],
@@ -889,10 +901,10 @@
   "config": {},
   "extra": {
     "ds": {
-      "scale": 0.5259203606311096,
+      "scale": 0.5259203606311098,
       "offset": [
-        883.4298807016077,
-        593.1191157703003
+        1610.5129200072913,
+        667.725638984937
       ]
     },
     "frontendVersion": "1.58.5",
