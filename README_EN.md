@@ -58,7 +58,7 @@ videos, 10 audios).
 
 ```bash
 cd ComfyUI/custom_nodes
-git clone <this repo> comfyui-happywan
+git clone https://github.com/gornear/happywan.git
 pip install -r comfyui-happywan/requirements.txt
 ```
 
