@@ -23,6 +23,9 @@ HappyWan 支持文生视频、图生视频（首帧 / 尾帧 / 首尾帧）、�
 - **HappyWan Video Extend**：视频延长，按提示词延长参考视频
 - **HappyWan Query Task**：按任务 ID 查询并等待出片
 - **HappyWan Task List**：浏览、自动刷新、取消排队中的任务，不经过 ComfyUI 执行队列
+- **Bailian LLM**：调用百炼的 OpenAI 兼容对话接口，返回文本，可用来把用户输入
+  转成视频提示词或描述图片。支持最多 5 张图片（视觉模型），模型下拉只列
+  文本和视觉模型（可手填任意模型 ID）
 - 每个生成节点都有 **model** 下拉：`happywan`（标准版，默认，便宜）或
   `happywan-prime`（优速版，出片更快，输出单价贵 50%）
 - 阻塞（等待出片）与非阻塞（立即返回任务 ID）两种模式

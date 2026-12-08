@@ -26,6 +26,10 @@ videos, 10 audios).
 - **HappyWan Video Extend**: extend a reference video with a text instruction
 - **HappyWan Query Task**: fetch one task by id and wait for its video
 - **HappyWan Task List**: browse, auto-refresh, and cancel queued tasks, outside the ComfyUI queue
+- **Bailian LLM**: calls Model Studio's OpenAI-compatible chat endpoint and returns
+  text, for turning a user prompt into a video prompt or describing an image. Supports
+  up to 5 images for vision models; its model dropdown lists only text and vision
+  models (any id can still be typed)
 - Every generation node has a **model** combo: `happywan` (standard, default,
   cheaper) or `happywan-prime` (faster, output costs 50% more)
 - Blocking (wait for the video) and non-blocking (return the task id) modes
