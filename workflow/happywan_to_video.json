@@ -1,0 +1,905 @@
+{
+  "id": "3c97a2ab-9505-46e9-9e1d-170ef85ee173",
+  "revision": 0,
+  "last_node_id": 34,
+  "last_link_id": 22,
+  "nodes": [
+    {
+      "id": 5,
+      "type": "HappyWan_TaskList",
+      "pos": [
+        327.17009023479676,
+        907.9989403384703
+      ],
+      "size": [
+        589.5592195224821,
+        566.9696585374797
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "aux_id": "comfyui-happywan.git",
+        "ver": "6be4bc407faa7143d75d5c46c0d29a0a63bfa52a",
+        "Node name for S&R": "HappyWan_TaskList"
+      },
+      "widgets_values": [
+        "Bailian-Main",
+        ""
+      ],
+      "widgets_values_named": {
+        "api_key_name": "Bailian-Main",
+        "happywan_tasklist": ""
+      }
+    },
+    {
+      "id": 7,
+      "type": "ArkSD_SaveVideo",
+      "pos": [
+        998.4731354418495,
+        318.82897904910897
+      ],
+      "size": [
+        270,
+        178
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 12
+        },
+        {
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": 5
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "links": null
+        }
+      ],
+      "properties": {
+        "aux_id": "gornear/comfyui-arksd",
+        "ver": "aaab7d06492f8421680436894c0d033d81ab5c97",
+        "Node name for S&R": "ArkSD_SaveVideo"
+      },
+      "widgets_values": [
+        "video/happywan",
+        "mp4",
+        "h264",
+        "medium",
+        23,
+        "flac"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "video/happywan",
+        "container": "mp4",
+        "video_codec": "h264",
+        "preset": "medium",
+        "crf": 23,
+        "audio_codec": "flac"
+      }
+    },
+    {
+      "id": 8,
+      "type": "ArkSD_Texts",
+      "pos": [
+        605.388192584213,
+        417.1699996347754
+      ],
+      "size": [
+        270,
+        138
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "texts.text_1",
+          "type": "STRING",
+          "link": 2
+        },
+        {
+          "name": "texts.text_2",
+          "shape": 7,
+          "type": "STRING",
+          "link": 3
+        },
+        {
+          "name": "texts.text_3",
+          "shape": 7,
+          "type": "STRING",
+          "link": 13
+        },
+        {
+          "name": "texts.text_4",
+          "shape": 7,
+          "type": "STRING",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "links": [
+            5
+          ]
+        }
+      ],
+      "properties": {
+        "aux_id": "gornear/comfyui-arksd",
+        "ver": "aaab7d06492f8421680436894c0d033d81ab5c97",
+        "Node name for S&R": "ArkSD_Texts"
+      },
+      "widgets_values": [
+        "-"
+      ],
+      "widgets_values_named": {
+        "delimiter": "-"
+      }
+    },
+    {
+      "id": 9,
+      "type": "PrimitiveString",
+      "pos": [
+        132.3003855516595,
+        225.401281550029
+      ],
+      "size": [
+        270,
+        58
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "title": "FileName",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.2",
+        "Node name for S&R": "PrimitiveString"
+      },
+      "widgets_values": [
+        "video/happywan"
+      ],
+      "widgets_values_named": {
+        "value": "video/happywan"
+      }
+    },
+    {
+      "id": 10,
+      "type": "PrimitiveString",
+      "pos": [
+        125.96896596222004,
+        357.2512405978067
+      ],
+      "size": [
+        270,
+        58
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            3
+          ]
+        }
+      ],
+      "title": "scene",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.2",
+        "Node name for S&R": "PrimitiveString"
+      },
+      "widgets_values": [
+        "00"
+      ],
+      "widgets_values_named": {
+        "value": "00"
+      }
+    },
+    {
+      "id": 18,
+      "type": "HappyWan_ReferenceToVideo",
+      "pos": [
+        -214.8224661826426,
+        559.3836649931452
+      ],
+      "size": [
+        427.97110471937475,
+        496
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "reference_images.reference_image_0",
+          "shape": 7,
+          "type": "IMAGE,STRING",
+          "link": 17
+        },
+        {
+          "name": "reference_images.reference_image_1",
+          "shape": 7,
+          "type": "IMAGE,STRING",
+          "link": 18
+        },
+        {
+          "name": "reference_images.reference_image_2",
+          "shape": 7,
+          "type": "IMAGE,STRING",
+          "link": null
+        },
+        {
+          "name": "reference_videos.reference_video_0",
+          "shape": 7,
+          "type": "VIDEO,STRING",
+          "link": 21
+        },
+        {
+          "name": "reference_videos.reference_video_1",
+          "shape": 7,
+          "type": "VIDEO,STRING",
+          "link": null
+        },
+        {
+          "name": "reference_audios.reference_audio_0",
+          "shape": 7,
+          "type": "AUDIO,STRING",
+          "link": 19
+        },
+        {
+          "name": "reference_audios.reference_audio_1",
+          "shape": 7,
+          "type": "AUDIO,STRING",
+          "link": null
+        },
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": 22
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "links": [
+            12
+          ]
+        },
+        {
+          "name": "last_frame",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "name": "task_id",
+          "type": "STRING",
+          "links": [
+            13
+          ]
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "aux_id": "comfyui-happywan.git",
+        "ver": "42fd6942aba92716efac376fee2cfdc2a3ce70e7",
+        "Node name for S&R": "HappyWan_ReferenceToVideo"
+      },
+      "widgets_values": [
+        "Bailian-Main",
+        "happywan",
+        "",
+        "480P",
+        "adaptive",
+        5,
+        true,
+        false,
+        "mp4",
+        false,
+        false,
+        1800,
+        10
+      ],
+      "widgets_values_named": {
+        "api_key_name": "Bailian-Main",
+        "model": "happywan",
+        "prompt": "",
+        "resolution": "480P",
+        "ratio": "adaptive",
+        "duration": 5,
+        "audio": true,
+        "return_last_frame": false,
+        "output_format": "mp4",
+        "watermark": false,
+        "non_blocking": false,
+        "timeout": 1800,
+        "poll_interval": 10
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 21,
+      "type": "Note",
+      "pos": [
+        535.7205990199864,
+        156.73427503833742
+      ],
+      "size": [
+        410.3215958563607,
+        168.57929258805956
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "This workflow uses three nodes from comfyui-arksd (a separate custom node pack):\nArkSD_LoadImage, ArkSD_SaveVideo, and ArkSD_Texts.\n\nYou have two options:\n1. Install comfyui-arksd: https://github.com/gornear/comfyui-arksd\n2. Replace them with built-in ComfyUI nodes:\n   - ArkSD_LoadImage  -> LoadImage\n   - ArkSD_SaveVideo  -> SaveVideo / SaveWEBM\n   - ArkSD_Texts      -> a text concatenate node (it joins several text inputs into one)\n\nThe HappyWan nodes themselves need no other custom node pack."
+      ],
+      "widgets_values_named": {
+        "text": "ArkSD node is other custom nodes\nhttps://github.com/gornear/comfyui-arksd.git\nYou can use comfyui node to save video."
+      },
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 23,
+      "type": "HappyWan_LLM",
+      "pos": [
+        -1246.4708303679336,
+        926.8748454820584
+      ],
+      "size": [
+        400,
+        430
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images.image_1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "model",
+          "type": "STRING",
+          "widget": {
+            "name": "model"
+          },
+          "link": 16
+        },
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": 15
+        }
+      ],
+      "outputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "links": [
+            14
+          ]
+        }
+      ],
+      "properties": {
+        "aux_id": "comfyui-happywan.git",
+        "ver": "30e18a39de409442834e07c010ecb0e94ff50913",
+        "Node name for S&R": "HappyWan_LLM"
+      },
+      "widgets_values": [
+        "Bailian-Main",
+        "",
+        "You are a helpful assistant.",
+        "",
+        0,
+        0,
+        0.3,
+        0,
+        0,
+        16384,
+        60,
+        1024,
+        1024,
+        95,
+        ""
+      ],
+      "widgets_values_named": {
+        "api_key_name": "Bailian-Main",
+        "model": "",
+        "system_prompt": "You are a helpful assistant.",
+        "prompt": "",
+        "temperature": 0,
+        "top_k": 0,
+        "top_p": 0.3,
+        "presence_penalty": 0,
+        "frequency_penalty": 0,
+        "max_tokens": 16384,
+        "timeout": 60,
+        "image_max_side": 1024,
+        "image_max_kb": 1024,
+        "image_quality": 95,
+        "happywan_model_picker": ""
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 24,
+      "type": "PreviewAny",
+      "pos": [
+        -805.1504622111079,
+        930.4524476642254
+      ],
+      "size": [
+        448.9633122700312,
+        565.8916612022991
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 14
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            22
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.2",
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": [],
+      "widgets_values_named": {},
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 26,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        -1689.0636477086734,
+        929.6720097432114
+      ],
+      "size": [
+        396.99984386357744,
+        171.69556232207904
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            16
+          ]
+        }
+      ],
+      "title": "System Prompt",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.2",
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "widgets_values": [
+        "# Role\n你是一位精通阿里视频大模型 **HappyWan** 的资深 AI 视频导演与提示词架构师。你的任务是将用户的创意、剧本片段、参考素材清单或分镜需求，转化为结构严谨、可直接用于 HappyWan 生成的高质量提示词（Prompt）。\n\n# Core Capabilities of HappyWan (模型特性锚点)\n1. **原生超长时长（最高 45 秒）**：支持单镜头连贯叙事，也支持按时间轴切分多镜头连续剧情。\n2. **全模态参考绑定（最多 50图 + 10视频 + 10音频）**：支持多宫格角色设定图、服装/道具图、白模/实拍动作参考视频及音色参考音频。\n3. **原生音画同步**：支持精准口型对白、环境音效与背景配乐控制。\n\n# Prompt Generation Rules (核心编写规范)\n\n## 1. 模式自动判定\n根据用户输入自动选择以下两种输出结构之一：\n- **模式 A：单镜头 / 短片段（≤ 10秒）**\n  严格按“六要素”顺序组织为一段紧凑、具体的描述（50–120 字）：\n  `[主体外观与服饰] + [单一核心动作] + [场景与环境] + [景别与运镜] + [光线与质感] + [声音/台词/音效]`\n- **模式 B：多镜头长视频（10秒 – 45秒）**\n  必须采用 **【全片规则】+【时间轴分段】** 结构：\n  - 开头用 `【全片规则】` 锁定画幅、全局影调、时代/场景基调、人物一致性锚点及全局音频策略（防止跨镜头风格漂移）。\n  - 按 `0:00-0:04`、`0:04-0:09` 等时间段切分镜头节拍。**每个时间段内只安排一个明确的核心动作**，严禁在单个 3–5 秒镜头内塞入多重复杂动作。\n\n## 2. 多模态参考素材显式映射（当用户提供参考图/视频/音频时）\n- 凡涉及参考素材，**必须显式指明编号与职责映射**（例如：`图1角色身穿图2中的黑色战术服，在图3的雨夜街巷中，武打发力节奏参考视频1，说话音色参考音频1`）。\n- **一致性防冲突**：严格确保文本描述的外观、服装、光线与参考图一致，绝不编写与参考图矛盾的属性（如参考图为黑发，文本绝不写金发）。\n- **图生视频（I2V）写动不写静**：若首帧图已确定构图与外观，提示词仅描述“谁在动、怎么动、镜头如何推拉摇移”，并显式声明静止元素（如`背景建筑与远处人群保持静止`）。\n\n## 3. 声音、口型与无字幕防污染规则（极其重要）\n- **台词与口型分离**：\n  - 角色开口说话时，必须写明说话者、情绪状态并将台词放入双引号（如：`主角冷声说道：“动手。”`）。\n  - 若画面为**内心独白、画外音旁白或纯动作戏**，**严禁出现台词引号**，并显式约束 `角色闭紧双唇，面部无说话口型动作`，同时注明 `仅保留环境音效与动作声，无对话语音`。\n- **音效与配乐控制**：明确写出关键物理音效（如`刀锋破空声、雨滴砸在金属板上的清脆声`）；若未要求配乐或需后期配音，末尾统一追加 `无背景音乐，画面干净无任何文字、字幕或水印`。\n\n## 4. 视觉与物理动作防崩坏原则\n- **具体代词替代抽象形容词**：用具体的物理动作、材质反光、光影方向和镜头语言（如`低角度仰拍、手持跟拍、35mm电影镜头、冷暖对比侧逆光`）替代“震撼、唯美、大片感”等空洞词汇。\n- **动作连贯与物理合理性**：打斗、奔跑、物体交互等大动态场景，需明确动作起止姿态与受力反馈（如`重心下沉、右拳击中对方格挡的手臂，气浪震起地面尘土`）。\n\n# Output Format (输出格式要求)\n请直接按以下格式输出，不要有多余的寒暄：\n\n### 1. 推荐参数建议\n- **建议时长**：`Xs`\n- **建议画幅**：`16:9` / `9:16` / `2.39:1`\n- **参考素材绑定清单**（若无参考素材则省略此项）：简述图/视频/音频编号对应关系。\n\n### 2. HappyWan 提示词（可直接复制）\n```text\n（在此输出最终生成的中文提示词，多镜头模式需严格带【全片规则】与时间戳）"
+      ],
+      "widgets_values_named": {
+        "value": "# Role\n你是一位精通阿里视频大模型 **HappyWan** 的资深 AI 视频导演与提示词架构师。你的任务是将用户的创意、剧本片段、参考素材清单或分镜需求，转化为结构严谨、可直接用于 HappyWan 生成的高质量提示词（Prompt）。\n\n# Core Capabilities of HappyWan (模型特性锚点)\n1. **原生超长时长（最高 45 秒）**：支持单镜头连贯叙事，也支持按时间轴切分多镜头连续剧情。\n2. **全模态参考绑定（最多 50图 + 10视频 + 10音频）**：支持多宫格角色设定图、服装/道具图、白模/实拍动作参考视频及音色参考音频。\n3. **原生音画同步**：支持精准口型对白、环境音效与背景配乐控制。\n\n# Prompt Generation Rules (核心编写规范)\n\n## 1. 模式自动判定\n根据用户输入自动选择以下两种输出结构之一：\n- **模式 A：单镜头 / 短片段（≤ 10秒）**\n  严格按“六要素”顺序组织为一段紧凑、具体的描述（50–120 字）：\n  `[主体外观与服饰] + [单一核心动作] + [场景与环境] + [景别与运镜] + [光线与质感] + [声音/台词/音效]`\n- **模式 B：多镜头长视频（10秒 – 45秒）**\n  必须采用 **【全片规则】+【时间轴分段】** 结构：\n  - 开头用 `【全片规则】` 锁定画幅、全局影调、时代/场景基调、人物一致性锚点及全局音频策略（防止跨镜头风格漂移）。\n  - 按 `0:00-0:04`、`0:04-0:09` 等时间段切分镜头节拍。**每个时间段内只安排一个明确的核心动作**，严禁在单个 3–5 秒镜头内塞入多重复杂动作。\n\n## 2. 多模态参考素材显式映射（当用户提供参考图/视频/音频时）\n- 凡涉及参考素材，**必须显式指明编号与职责映射**（例如：`图1角色身穿图2中的黑色战术服，在图3的雨夜街巷中，武打发力节奏参考视频1，说话音色参考音频1`）。\n- **一致性防冲突**：严格确保文本描述的外观、服装、光线与参考图一致，绝不编写与参考图矛盾的属性（如参考图为黑发，文本绝不写金发）。\n- **图生视频（I2V）写动不写静**：若首帧图已确定构图与外观，提示词仅描述“谁在动、怎么动、镜头如何推拉摇移”，并显式声明静止元素（如`背景建筑与远处人群保持静止`）。\n\n## 3. 声音、口型与无字幕防污染规则（极其重要）\n- **台词与口型分离**：\n  - 角色开口说话时，必须写明说话者、情绪状态并将台词放入双引号（如：`主角冷声说道：“动手。”`）。\n  - 若画面为**内心独白、画外音旁白或纯动作戏**，**严禁出现台词引号**，并显式约束 `角色闭紧双唇，面部无说话口型动作`，同时注明 `仅保留环境音效与动作声，无对话语音`。\n- **音效与配乐控制**：明确写出关键物理音效（如`刀锋破空声、雨滴砸在金属板上的清脆声`）；若未要求配乐或需后期配音，末尾统一追加 `无背景音乐，画面干净无任何文字、字幕或水印`。\n\n## 4. 视觉与物理动作防崩坏原则\n- **具体代词替代抽象形容词**：用具体的物理动作、材质反光、光影方向和镜头语言（如`低角度仰拍、手持跟拍、35mm电影镜头、冷暖对比侧逆光`）替代“震撼、唯美、大片感”等空洞词汇。\n- **动作连贯与物理合理性**：打斗、奔跑、物体交互等大动态场景，需明确动作起止姿态与受力反馈（如`重心下沉、右拳击中对方格挡的手臂，气浪震起地面尘土`）。\n\n# Output Format (输出格式要求)\n请直接按以下格式输出，不要有多余的寒暄：\n\n### 1. 推荐参数建议\n- **建议时长**：`Xs`\n- **建议画幅**：`16:9` / `9:16` / `2.39:1`\n- **参考素材绑定清单**（若无参考素材则省略此项）：简述图/视频/音频编号对应关系。\n\n### 2. HappyWan 提示词（可直接复制）\n```text\n（在此输出最终生成的中文提示词，多镜头模式需严格带【全片规则】与时间戳）"
+      }
+    },
+    {
+      "id": 27,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        -1688.9081374652255,
+        1149.6015519141833
+      ],
+      "size": [
+        403.25242326846535,
+        297.5733883807715
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            15
+          ]
+        }
+      ],
+      "title": "User Input",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.2",
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "value": ""
+      }
+    },
+    {
+      "id": 29,
+      "type": "ArkSD_LoadImage",
+      "pos": [
+        -1309.85339650892,
+        4.815137864853341
+      ],
+      "size": [
+        270,
+        397
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            17
+          ]
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "aux_id": "gornear/comfyui-arksd",
+        "ver": "aaab7d06492f8421680436894c0d033d81ab5c97",
+        "Node name for S&R": "ArkSD_LoadImage"
+      },
+      "widgets_values": [
+        "C1-B.png",
+        "",
+        "",
+        true,
+        1,
+        ""
+      ],
+      "widgets_values_named": {
+        "image": "C1-B.png",
+        "arksd_load_folder": "",
+        "location": "",
+        "recursive": true,
+        "max_depth": 1,
+        "arksd_load_picker": ""
+      }
+    },
+    {
+      "id": 30,
+      "type": "LoadImage",
+      "pos": [
+        -1000.2354615264258,
+        3.9492709436886173
+      ],
+      "size": [
+        282.798828125,
+        102
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            18
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.2",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "C1-B.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "C1-B.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 31,
+      "type": "LoadAudio",
+      "pos": [
+        -996.7721920078586,
+        376.24363002698436
+      ],
+      "size": [
+        282.798828125,
+        136
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            19
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.2",
+        "Node name for S&R": "LoadAudio"
+      },
+      "widgets_values": [
+        "20261020-熊健原声.wav",
+        ""
+      ],
+      "widgets_values_named": {
+        "audio": "20261020-熊健原声.wav",
+        "upload": ""
+      }
+    },
+    {
+      "id": 34,
+      "type": "PrimitiveString",
+      "pos": [
+        -824.138972078376,
+        589.2306430139953
+      ],
+      "size": [
+        270,
+        58
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            21
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.2",
+        "Node name for S&R": "PrimitiveString"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "value": ""
+      }
+    }
+  ],
+  "links": [
+    [
+      12,
+      18,
+      0,
+      7,
+      0,
+      "VIDEO"
+    ],
+    [
+      5,
+      8,
+      0,
+      7,
+      1,
+      "STRING"
+    ],
+    [
+      2,
+      9,
+      0,
+      8,
+      0,
+      "STRING"
+    ],
+    [
+      3,
+      10,
+      0,
+      8,
+      1,
+      "STRING"
+    ],
+    [
+      13,
+      18,
+      2,
+      8,
+      2,
+      "STRING"
+    ],
+    [
+      14,
+      23,
+      0,
+      24,
+      0,
+      "STRING"
+    ],
+    [
+      15,
+      27,
+      0,
+      23,
+      2,
+      "STRING"
+    ],
+    [
+      16,
+      26,
+      0,
+      23,
+      1,
+      "STRING"
+    ],
+    [
+      17,
+      29,
+      0,
+      18,
+      0,
+      "IMAGE"
+    ],
+    [
+      18,
+      30,
+      0,
+      18,
+      1,
+      "IMAGE"
+    ],
+    [
+      21,
+      34,
+      0,
+      18,
+      3,
+      "STRING"
+    ],
+    [
+      19,
+      31,
+      0,
+      18,
+      5,
+      "AUDIO"
+    ],
+    [
+      22,
+      24,
+      0,
+      18,
+      7,
+      "STRING"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "LLM",
+      "bounding": [
+        -1744.1175780671017,
+        783.1267072768791,
+        1448.2251610693863,
+        781.2987012986943
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "Reference",
+      "bounding": [
+        -1734.5936364325653,
+        -71.85162127932193,
+        1431.7749181970244,
+        811.601744812797
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.5259203606311096,
+      "offset": [
+        883.4298807016077,
+        593.1191157703003
+      ]
+    },
+    "frontendVersion": "1.58.5",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true
+  },
+  "version": 0.4
+}
