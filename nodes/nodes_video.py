@@ -301,6 +301,12 @@ def _base_inputs() -> list:
             options=config.list_api_key_names() or ["<none>"],
             tooltip="Which entry of api_keys.json to use.",
         ),
+        io.Combo.Input(
+            "model",
+            options=list(MODELS),
+            default="happywan",
+            tooltip="happywan is cheaper; happywan-prime is faster and costs more.",
+        ),
         io.String.Input(
             "prompt",
             default="",
@@ -394,6 +400,7 @@ def _params(kwargs: dict, task_type: str) -> dict:
     """Collect the shared parameters from the node kwargs."""
     return {
         "api_key_name": kwargs["api_key_name"],
+        "model": kwargs["model"],
         "prompt": kwargs.get("prompt") or "",
         "resolution": kwargs["resolution"],
         "ratio": kwargs["ratio"],
@@ -423,7 +430,7 @@ class HappyWanTextToVideo(io.ComfyNode):
 
     @classmethod
     async def execute(cls, **kwargs) -> io.NodeOutput:
-        return await run_generation(MODELS["happywan-prime"].model_id, "auto", _params(kwargs, "auto"))
+        return await run_generation(MODELS[kwargs["model"]].model_id, "auto", _params(kwargs, "auto"))
 
 
 class HappyWanImageToVideo(io.ComfyNode):
@@ -447,7 +454,7 @@ class HappyWanImageToVideo(io.ComfyNode):
         params = _params(kwargs, "auto")
         params["first_frame"] = kwargs.get("first_frame")
         params["last_frame"] = kwargs.get("last_frame")
-        return await run_generation(MODELS["happywan-prime"].model_id, "auto", params)
+        return await run_generation(MODELS[kwargs["model"]].model_id, "auto", params)
 
 
 class HappyWanReferenceToVideo(io.ComfyNode):
@@ -473,7 +480,7 @@ class HappyWanReferenceToVideo(io.ComfyNode):
         params["images"] = _collect_autogrow(kwargs.get("reference_images"))
         params["videos"] = _collect_autogrow(kwargs.get("reference_videos"))
         params["audios"] = _collect_autogrow(kwargs.get("reference_audios"))
-        return await run_generation(MODELS["happywan-prime"].model_id, "reference", params)
+        return await run_generation(MODELS[kwargs["model"]].model_id, "reference", params)
 
 
 class HappyWanVideoEdit(io.ComfyNode):
@@ -500,7 +507,7 @@ class HappyWanVideoEdit(io.ComfyNode):
         params["videos"] = [kwargs["reference_video"]]
         params["images"] = _collect_autogrow(kwargs.get("reference_images"))
         params["audios"] = _collect_autogrow(kwargs.get("reference_audios"))
-        return await run_generation(MODELS["happywan-prime"].model_id, "edit", params)
+        return await run_generation(MODELS[kwargs["model"]].model_id, "edit", params)
 
 
 class HappyWanVideoExtend(io.ComfyNode):
@@ -527,4 +534,4 @@ class HappyWanVideoExtend(io.ComfyNode):
         params["videos"] = [kwargs["reference_video"]]
         params["images"] = _collect_autogrow(kwargs.get("reference_images"))
         params["audios"] = _collect_autogrow(kwargs.get("reference_audios"))
-        return await run_generation(MODELS["happywan-prime"].model_id, "extend", params)
+        return await run_generation(MODELS[kwargs["model"]].model_id, "extend", params)

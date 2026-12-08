@@ -26,6 +26,8 @@ videos, 10 audios).
 - **HappyWan Video Extend**: extend a reference video with a text instruction
 - **HappyWan Query Task**: fetch one task by id and wait for its video
 - **HappyWan Task List**: browse, auto-refresh, and cancel queued tasks, outside the ComfyUI queue
+- Every generation node has a **model** combo: `happywan` (standard, default,
+  cheaper) or `happywan-prime` (faster, output costs 50% more)
 - Blocking (wait for the video) and non-blocking (return the task id) modes
 - Reference media as a public URL, an `oss://` reference, or a local ComfyUI image / audio
 
