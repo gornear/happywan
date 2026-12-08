@@ -252,6 +252,13 @@ class BailianLLM(comfy_io.ComfyNode):
     ) -> comfy_io.NodeOutput:
         creds = config.get_credentials(api_key_name)
 
+        model = (model or "").strip()
+        if not model:
+            raise ValueError(
+                "Bailian LLM: no model id given. Pick one from the dropdown or type a "
+                "model id, for example 'qwen3.8-max'."
+            )
+
         image_tensors = [t for t in (images or {}).values() if t is not None]
         text_part = (prompt or "").strip()
 

@@ -119,7 +119,6 @@ function buildPicker(node) {
 		try {
 			const payload = await fetchJson("/happywan/models", {
 				api_key_name: key,
-				refresh: force ? 1 : 0,
 			});
 			const items = payload.items || [];
 			modelCache.set(key, { at: Date.now(), items });

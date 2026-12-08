@@ -49,6 +49,23 @@ def test_llm_refuses_empty_prompt_and_no_images(monkeypatch):
     assert "prompt" in str(exc.value).lower()
 
 
+def test_llm_refuses_empty_model(monkeypatch):
+    import asyncio
+    from nodes import config
+
+    monkeypatch.setattr(config, "get_credentials", lambda name: {"apiKey": "k", "workspaceId": "ws", "region": "cn-beijing"})
+    with pytest.raises(ValueError) as exc:
+        asyncio.run(
+            nodes_llm.BailianLLM.execute(
+                api_key_name="A", model="", system_prompt="s", prompt="hi",
+                temperature=0.0, top_k=0, top_p=0.3, presence_penalty=0.0,
+                frequency_penalty=0.0, max_tokens=100, timeout=60,
+                images=None, image_max_side=1024, image_max_kb=1024, image_quality=95,
+            )
+        )
+    assert "model" in str(exc.value).lower()
+
+
 def test_llm_sends_plain_string_content_without_images(monkeypatch):
     import asyncio
     from nodes import client, config
