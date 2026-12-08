@@ -48,4 +48,22 @@ try:
 except ImportError as exc:  # pragma: no cover - only hit outside ComfyUI
     LOGGER.debug("[HappyWan] generation nodes not registered: %s", exc)
 
+try:
+    from .nodes.nodes_task import HappyWanQueryTask, HappyWanTaskList
+
+    NODE_CLASS_MAPPINGS.update(
+        {
+            "HappyWan_QueryTask": HappyWanQueryTask,
+            "HappyWan_TaskList": HappyWanTaskList,
+        }
+    )
+    NODE_DISPLAY_NAME_MAPPINGS.update(
+        {
+            "HappyWan_QueryTask": "HappyWan Query Task",
+            "HappyWan_TaskList": "HappyWan Task List",
+        }
+    )
+except ImportError as exc:  # pragma: no cover - only hit outside ComfyUI
+    LOGGER.debug("[HappyWan] task nodes not registered: %s", exc)
+
 __all__ = ["NODE_CLASS_MAPPINGS", "NODE_DISPLAY_NAME_MAPPINGS", "WEB_DIRECTORY"]
