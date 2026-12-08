@@ -1,0 +1,82 @@
+# comfyui-happywan
+
+[English](README_EN.md) | 中文说明
+
+用于 **阿里云百炼（Model Studio）** 的 ComfyUI 节点：**HappyWan** 全能参考
+视频生成。通过 HTTP 直接调用百炼 API，把生成的视频接回 ComfyUI 的 `VIDEO`
+流，可保存、预览或继续接其他节点。
+
+HappyWan 支持文生视频、图生视频（首帧 / 尾帧 / 首尾帧）、参考生视频、视频
+编辑和视频延长，最长 45 秒，默认 24 fps，最多 70 个参考输入（50 张图片、
+10 个视频、10 个音频）。
+
+> **为什么有 HappyWan Task List**：百炼的视频生成是异步任务，提交后要轮询
+> 结果。**HappyWan Task List** 节点在 ComfyUI 队列之外直接通过 HTTP 浏览、
+> 自动刷新并取消排队中的任务，生成期间也能用。
+
+## 功能
+
+- **HappyWan Text to Video**：文生视频
+- **HappyWan Image to Video**：图生视频，首帧、尾帧或首尾帧
+- **HappyWan Reference to Video**：参考生视频，参考图片 / 视频 / 音频
+- **HappyWan Video Edit**：视频编辑，按提示词修改参考视频
+- **HappyWan Video Extend**：视频延长，按提示词延长参考视频
+- **HappyWan Query Task**：按任务 ID 查询并等待出片
+- **HappyWan Task List**：浏览、自动刷新、取消排队中的任务，不经过 ComfyUI 执行队列
+- 阻塞（等待出片）与非阻塞（立即返回任务 ID）两种模式
+- 参考素材支持公网 URL、`oss://` 引用，或 ComfyUI 本地图片 / 音频
+
+## 素材规则
+
+- **图片**：ComfyUI 的 `IMAGE` 会转成 base64 内联。超过 API 限制（单边
+  `[240, 8000]`、长宽比 ≤ 8:1、≤ 30 MB）时自动缩小到合规尺寸，不会拒绝工作流。
+- **音频**：ComfyUI 的 `AUDIO` 会编码成 16-bit PCM WAV 内联。超过 45 秒或
+  15 MB 会报错并说明限制。
+- **视频**：只接受公网 URL 或 `oss://` 引用字符串。本地 `VIDEO` 会被拒绝并
+  提示两种可行方式，因为 API 不接受内联视频。
+- **字符串**：一律原样透传，即公网 URL 或 `oss://` 引用。
+
+## 安装
+
+```bash
+cd ComfyUI/custom_nodes
+git clone <本仓库地址> comfyui-happywan
+pip install -r comfyui-happywan/requirements.txt
+```
+
+重启 ComfyUI。节点出现在 `api node/HappyWan` 分类下。
+
+唯一依赖是 `httpx`，ComfyUI 已自带。
+
+## 配置凭证
+
+在 `comfyui-happywan/` 下新建 `api_keys.json`（可复制 `api_keys.json.example`）：
+
+```json
+[
+  {
+    "customName": "Bailian-Main",
+    "apiKey": "你的百炼 API Key",
+    "workspaceId": "你的业务空间 ID",
+    "region": "cn-beijing"
+  }
+]
+```
+
+- `customName` 是节点里唯一暴露的值，密钥本身不会写进工作流。
+- `workspaceId` 填入 Endpoint 的 `{WorkspaceId}` 段。
+- `region` 选择地域，默认 `cn-beijing`。可选：`cn-beijing`、
+  `ap-southeast-1`、`ap-northeast-1`、`eu-central-1`、`us-east-1`、
+  `cn-hongkong`。
+
+> 模型、Endpoint URL 和 API Key 必须属于同一地域，跨地域调用会失败。
+
+## 更新
+
+```bash
+cd ComfyUI/custom_nodes/comfyui-happywan
+git pull
+```
+
+然后重启 ComfyUI。`requirements.txt` 有变动时再跑一次
+`pip install -r requirements.txt`。
