@@ -313,7 +313,7 @@ def _base_inputs() -> list:
             multiline=True,
             tooltip="Text prompt describing the video to generate.",
         ),
-        io.Combo.Input("resolution", options=RESOLUTIONS, default="1080P"),
+        io.Combo.Input("resolution", options=RESOLUTIONS, default="480P"),
         io.Combo.Input("ratio", options=RATIOS, default="adaptive"),
         io.Int.Input("duration", default=5, min=2, max=DURATION_MAX),
         io.Boolean.Input("audio", default=True, tooltip="Generate audio. On or off costs the same."),

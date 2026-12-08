@@ -28,6 +28,19 @@ def test_all_five_nodes_have_a_model_combo_defaulting_to_happywan():
         assert model.default == "happywan"
 
 
+def test_all_five_nodes_default_resolution_to_480p():
+    for cls in (
+        nodes_video.HappyWanTextToVideo,
+        nodes_video.HappyWanImageToVideo,
+        nodes_video.HappyWanReferenceToVideo,
+        nodes_video.HappyWanVideoEdit,
+        nodes_video.HappyWanVideoExtend,
+    ):
+        schema = cls.define_schema()
+        resolution = next(i for i in schema.inputs if i.id == "resolution")
+        assert resolution.default == "480P"
+
+
 def test_text_to_video_execute_uses_the_selected_model(monkeypatch):
     import asyncio
     from nodes import client, config
