@@ -33,7 +33,9 @@ videos, 10 audios).
 - Every generation node has a **model** combo: `happywan` (standard, default,
   cheaper) or `happywan-prime` (faster, output costs 50% more)
 - Blocking (wait for the video) and non-blocking (return the task id) modes
-- Reference media as a public URL, an `oss://` reference, or a local ComfyUI image / audio
+- Reference media: images / audio can come from local ComfyUI nodes, a public URL,
+  or an `oss://` reference; **a reference video can only be a public URL or an
+  `oss://` reference string passed from a text node** (Load Video is not supported)
 
 ## Media rules
 
@@ -42,9 +44,11 @@ videos, 10 audios).
   downscaled to fit instead of rejecting the workflow.
 - **Audio**: a ComfyUI `AUDIO` is encoded to 16-bit PCM WAV and inlined. A clip
   longer than 45 s or larger than 15 MB is refused with the limit named.
-- **Video**: only a public URL or an `oss://` reference string is accepted. A
-  local `VIDEO` is refused with both ways forward, because the API does not
-  accept an inlined video.
+- **Video**: the default ComfyUI **Load Video node is not supported**. A
+  reference video is only accepted as a **public URL or an `oss://` reference
+  string passed from a text node** (such as String / Primitive), because the API
+  does not accept an inlined video. Connecting a local video to a reference
+  video slot is refused with both ways forward.
 - **String**: passed through unchanged, as a public URL or an `oss://` reference.
 
 ## Install
