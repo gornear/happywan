@@ -683,11 +683,11 @@
         "Node name for S&R": "LoadImage"
       },
       "widgets_values": [
-        "C1-B.png",
+        "",
         "image"
       ],
       "widgets_values_named": {
-        "image": "C1-B.png",
+        "image": "",
         "upload": "image"
       }
     },
