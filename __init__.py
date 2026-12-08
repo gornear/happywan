@@ -66,4 +66,11 @@ try:
 except ImportError as exc:  # pragma: no cover - only hit outside ComfyUI
     LOGGER.debug("[HappyWan] task nodes not registered: %s", exc)
 
+try:
+    from .nodes.routes import register_routes
+
+    register_routes()
+except (ImportError, AttributeError) as exc:  # pragma: no cover - only outside ComfyUI
+    LOGGER.debug("[HappyWan] HTTP routes not registered: %s", exc)
+
 __all__ = ["NODE_CLASS_MAPPINGS", "NODE_DISPLAY_NAME_MAPPINGS", "WEB_DIRECTORY"]
