@@ -18,4 +18,34 @@ except ImportError:  # pragma: no cover - only hit on a broken install
     )
     raise
 
+try:
+    from .nodes.nodes_video import (
+        HappyWanImageToVideo,
+        HappyWanReferenceToVideo,
+        HappyWanTextToVideo,
+        HappyWanVideoEdit,
+        HappyWanVideoExtend,
+    )
+
+    NODE_CLASS_MAPPINGS.update(
+        {
+            "HappyWan_TextToVideo": HappyWanTextToVideo,
+            "HappyWan_ImageToVideo": HappyWanImageToVideo,
+            "HappyWan_ReferenceToVideo": HappyWanReferenceToVideo,
+            "HappyWan_VideoEdit": HappyWanVideoEdit,
+            "HappyWan_VideoExtend": HappyWanVideoExtend,
+        }
+    )
+    NODE_DISPLAY_NAME_MAPPINGS.update(
+        {
+            "HappyWan_TextToVideo": "HappyWan Text to Video",
+            "HappyWan_ImageToVideo": "HappyWan Image to Video",
+            "HappyWan_ReferenceToVideo": "HappyWan Reference to Video",
+            "HappyWan_VideoEdit": "HappyWan Video Edit",
+            "HappyWan_VideoExtend": "HappyWan Video Extend",
+        }
+    )
+except ImportError as exc:  # pragma: no cover - only hit outside ComfyUI
+    LOGGER.debug("[HappyWan] generation nodes not registered: %s", exc)
+
 __all__ = ["NODE_CLASS_MAPPINGS", "NODE_DISPLAY_NAME_MAPPINGS", "WEB_DIRECTORY"]

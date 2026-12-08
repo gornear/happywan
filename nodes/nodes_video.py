@@ -36,6 +36,9 @@ from .constants import (
     DEFAULT_POLL_INTERVAL,
     DEFAULT_TIMEOUT,
     DURATION_MAX,
+    MAX_AUDIOS,
+    MAX_IMAGES,
+    MAX_VIDEOS,
     MODELS,
     OUTPUT_FORMATS,
     RATIOS,
@@ -281,3 +284,245 @@ async def run_generation(model_id: str, task_type: str, params: dict) -> io.Node
         task_id,
         task.get("task_status") or "SUCCEEDED",
     )
+
+
+def _base_inputs() -> list:
+    """Inputs every generation node has, regardless of usage."""
+    return [
+        io.Combo.Input(
+            "api_key_name",
+            options=config.list_api_key_names() or ["<none>"],
+            tooltip="Which entry of api_keys.json to use.",
+        ),
+        io.String.Input(
+            "prompt",
+            default="",
+            multiline=True,
+            tooltip="Text prompt describing the video to generate.",
+        ),
+        io.Combo.Input("resolution", options=RESOLUTIONS, default="1080P"),
+        io.Combo.Input("ratio", options=RATIOS, default="adaptive"),
+        io.Int.Input("duration", default=5, min=2, max=DURATION_MAX),
+        io.Boolean.Input("audio", default=True, tooltip="Generate audio. On or off costs the same."),
+        io.Boolean.Input("return_last_frame", default=False),
+        io.Combo.Input("output_format", options=OUTPUT_FORMATS, default="mp4"),
+        io.Boolean.Input("watermark", default=False),
+        io.Boolean.Input("non_blocking", default=False, tooltip="Return the task id immediately instead of waiting."),
+        io.Int.Input("timeout", default=DEFAULT_TIMEOUT, min=300, max=86400),
+        io.Float.Input("poll_interval", default=DEFAULT_POLL_INTERVAL, min=1.0, max=60.0, step=1.0),
+    ]
+
+
+def _base_outputs() -> list:
+    """Outputs every generation node has."""
+    return [
+        io.Video.Output("video"),
+        io.Image.Output("last_frame"),
+        io.String.Output("task_id"),
+        io.String.Output("status"),
+    ]
+
+
+def _image_or_string(name: str, tooltip: str):
+    """A slot that accepts an IMAGE tensor or a STRING reference."""
+    return io.MultiType.Input(name, types=[io.Image, io.String], tooltip=tooltip)
+
+
+def _audio_or_string(name: str, tooltip: str):
+    """A slot that accepts an AUDIO value or a STRING reference."""
+    return io.MultiType.Input(name, types=[io.Audio, io.String], tooltip=tooltip)
+
+
+def _autogrow_images() -> io.Autogrow.Input:
+    return io.Autogrow.Input(
+        "reference_images",
+        optional=True,
+        template=io.Autogrow.TemplatePrefix(
+            input=io.MultiType.Input("reference_image", [io.Image, io.String]),
+            prefix="reference_image_",
+            min=0,
+            max=MAX_IMAGES,
+        ),
+        tooltip="Reference images: a ComfyUI IMAGE or a URL/oss:// string.",
+    )
+
+
+def _autogrow_videos() -> io.Autogrow.Input:
+    return io.Autogrow.Input(
+        "reference_videos",
+        optional=True,
+        template=io.Autogrow.TemplatePrefix(
+            # VIDEO is accepted so a connected LoadVideo fails with the URL
+            # guidance instead of a type error; STRING covers a URL or oss://.
+            input=io.MultiType.Input("reference_video", [io.Video, io.String]),
+            prefix="reference_video_",
+            min=0,
+            max=MAX_VIDEOS,
+        ),
+        tooltip="Reference videos: a URL or oss:// string. A local VIDEO is rejected with guidance.",
+    )
+
+
+def _autogrow_audios() -> io.Autogrow.Input:
+    return io.Autogrow.Input(
+        "reference_audios",
+        optional=True,
+        template=io.Autogrow.TemplatePrefix(
+            input=io.MultiType.Input("reference_audio", [io.Audio, io.String]),
+            prefix="reference_audio_",
+            min=0,
+            max=MAX_AUDIOS,
+        ),
+        tooltip="Reference audio: a ComfyUI AUDIO (inlined as WAV) or a URL/oss:// string.",
+    )
+
+
+def _collect_autogrow(slots: dict | None) -> list:
+    """Return connected autogrow slot values, ordered by the numeric key suffix."""
+    if not slots:
+        return []
+    ordered = sorted(
+        slots.items(),
+        key=lambda item: int(item[0].rsplit("_", 1)[-1]) if item[0].rsplit("_", 1)[-1].isdigit() else 0,
+    )
+    return [value for _, value in ordered if value is not None]
+
+
+def _params(kwargs: dict, task_type: str) -> dict:
+    """Collect the shared parameters from the node kwargs."""
+    return {
+        "api_key_name": kwargs["api_key_name"],
+        "prompt": kwargs.get("prompt") or "",
+        "resolution": kwargs["resolution"],
+        "ratio": kwargs["ratio"],
+        "duration": kwargs["duration"],
+        "audio": kwargs["audio"],
+        "return_last_frame": kwargs["return_last_frame"],
+        "output_format": kwargs["output_format"],
+        "watermark": kwargs["watermark"],
+        "non_blocking": kwargs["non_blocking"],
+        "timeout": kwargs["timeout"],
+        "poll_interval": kwargs["poll_interval"],
+        "reference_task_type": task_type,
+    }
+
+
+class HappyWanTextToVideo(io.ComfyNode):
+    @classmethod
+    def define_schema(cls):
+        return io.Schema(
+            node_id="HappyWan_TextToVideo",
+            display_name="HappyWan Text to Video",
+            category="api node/HappyWan",
+            description="Generate a video from a text prompt.",
+            inputs=_base_inputs(),
+            outputs=_base_outputs(),
+        )
+
+    @classmethod
+    async def execute(cls, **kwargs) -> io.NodeOutput:
+        return await run_generation(MODELS["happywan-prime"].model_id, "auto", _params(kwargs, "auto"))
+
+
+class HappyWanImageToVideo(io.ComfyNode):
+    @classmethod
+    def define_schema(cls):
+        return io.Schema(
+            node_id="HappyWan_ImageToVideo",
+            display_name="HappyWan Image to Video",
+            category="api node/HappyWan",
+            description="Generate a video from a first frame, a last frame, or both.",
+            inputs=[
+                *_base_inputs(),
+                _image_or_string("first_frame", "First frame: an IMAGE or a URL/oss:// string."),
+                _image_or_string("last_frame", "Last frame: an IMAGE or a URL/oss:// string."),
+            ],
+            outputs=_base_outputs(),
+        )
+
+    @classmethod
+    async def execute(cls, **kwargs) -> io.NodeOutput:
+        params = _params(kwargs, "auto")
+        params["first_frame"] = kwargs.get("first_frame")
+        params["last_frame"] = kwargs.get("last_frame")
+        return await run_generation(MODELS["happywan-prime"].model_id, "auto", params)
+
+
+class HappyWanReferenceToVideo(io.ComfyNode):
+    @classmethod
+    def define_schema(cls):
+        return io.Schema(
+            node_id="HappyWan_ReferenceToVideo",
+            display_name="HappyWan Reference to Video",
+            category="api node/HappyWan",
+            description="Generate a video from reference images, videos, and audio.",
+            inputs=[
+                *_base_inputs(),
+                _autogrow_images(),
+                _autogrow_videos(),
+                _autogrow_audios(),
+            ],
+            outputs=_base_outputs(),
+        )
+
+    @classmethod
+    async def execute(cls, **kwargs) -> io.NodeOutput:
+        params = _params(kwargs, "reference")
+        params["images"] = _collect_autogrow(kwargs.get("reference_images"))
+        params["videos"] = _collect_autogrow(kwargs.get("reference_videos"))
+        params["audios"] = _collect_autogrow(kwargs.get("reference_audios"))
+        return await run_generation(MODELS["happywan-prime"].model_id, "reference", params)
+
+
+class HappyWanVideoEdit(io.ComfyNode):
+    @classmethod
+    def define_schema(cls):
+        return io.Schema(
+            node_id="HappyWan_VideoEdit",
+            display_name="HappyWan Video Edit",
+            category="api node/HappyWan",
+            description="Edit a reference video with a text instruction.",
+            inputs=[
+                *_base_inputs(),
+                io.String.Input("reference_video", default="", tooltip="Reference video: a URL or oss:// string."),
+                _autogrow_images(),
+                _autogrow_audios(),
+            ],
+            outputs=_base_outputs(),
+        )
+
+    @classmethod
+    async def execute(cls, **kwargs) -> io.NodeOutput:
+        params = _params(kwargs, "edit")
+        params["duration"] = -1
+        params["videos"] = [kwargs["reference_video"]]
+        params["images"] = _collect_autogrow(kwargs.get("reference_images"))
+        params["audios"] = _collect_autogrow(kwargs.get("reference_audios"))
+        return await run_generation(MODELS["happywan-prime"].model_id, "edit", params)
+
+
+class HappyWanVideoExtend(io.ComfyNode):
+    @classmethod
+    def define_schema(cls):
+        return io.Schema(
+            node_id="HappyWan_VideoExtend",
+            display_name="HappyWan Video Extend",
+            category="api node/HappyWan",
+            description="Extend a reference video with a text instruction.",
+            inputs=[
+                *_base_inputs(),
+                io.String.Input("reference_video", default="", tooltip="Reference video: a URL or oss:// string."),
+                _autogrow_images(),
+                _autogrow_audios(),
+            ],
+            outputs=_base_outputs(),
+        )
+
+    @classmethod
+    async def execute(cls, **kwargs) -> io.NodeOutput:
+        params = _params(kwargs, "extend")
+        params["duration"] = -1
+        params["videos"] = [kwargs["reference_video"]]
+        params["images"] = _collect_autogrow(kwargs.get("reference_images"))
+        params["audios"] = _collect_autogrow(kwargs.get("reference_audios"))
+        return await run_generation(MODELS["happywan-prime"].model_id, "extend", params)
