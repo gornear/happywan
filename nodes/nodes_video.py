@@ -48,6 +48,13 @@ from .constants import (
 LOGGER = logging.getLogger("happywan")
 
 
+def _normalize_frame(value, label: str):
+    """Convert an IMAGE tensor to a data URL and pass a STRING reference through."""
+    if value is None or isinstance(value, str):
+        return value
+    return image_utils.normalize_image(value, label)
+
+
 def build_media(images, videos, audios, first_frame, last_frame) -> list[dict]:
     """Build the ``input.media`` array in the order the API documents."""
     media: list[dict] = []
@@ -233,8 +240,8 @@ async def run_generation(model_id: str, task_type: str, params: dict) -> io.Node
         images,
         videos,
         audios,
-        params.get("first_frame"),
-        params.get("last_frame"),
+        _normalize_frame(params.get("first_frame"), "first_frame"),
+        _normalize_frame(params.get("last_frame"), "last_frame"),
     )
     body = build_body(model_id, params.get("prompt") or "", media, params)
 
@@ -325,12 +332,7 @@ def _base_outputs() -> list:
 
 def _image_or_string(name: str, tooltip: str):
     """A slot that accepts an IMAGE tensor or a STRING reference."""
-    return io.MultiType.Input(name, types=[io.Image, io.String], tooltip=tooltip)
-
-
-def _audio_or_string(name: str, tooltip: str):
-    """A slot that accepts an AUDIO value or a STRING reference."""
-    return io.MultiType.Input(name, types=[io.Audio, io.String], tooltip=tooltip)
+    return io.MultiType.Input(name, types=[io.Image, io.String], optional=True, tooltip=tooltip)
 
 
 def _autogrow_images() -> io.Autogrow.Input:

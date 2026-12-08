@@ -85,3 +85,55 @@ def test_normalize_audio_refuses_over_long_clip():
 
 def test_normalize_audio_passes_string_through():
     assert nodes_video.normalize_audio("https://x/y.mp3", 0) == "https://x/y.mp3"
+
+
+def test_run_generation_normalizes_first_frame_tensor(monkeypatch):
+    import asyncio
+    import torch
+    from nodes import client, config
+
+    captured = {}
+
+    async def fake_create(api_key, workspace_id, region, body):
+        captured["body"] = body
+        return "task-1"
+
+    monkeypatch.setattr(client, "create_task", fake_create)
+    monkeypatch.setattr(config, "get_credentials", lambda name: {"apiKey": "k", "workspaceId": "ws", "region": "cn-beijing"})
+    params = {
+        "api_key_name": "A", "prompt": "p", "resolution": "1080P", "ratio": "adaptive",
+        "duration": 5, "audio": True, "return_last_frame": False, "output_format": "mp4",
+        "watermark": False, "non_blocking": True, "timeout": 1800, "poll_interval": 10.0,
+        "reference_task_type": "auto",
+        "first_frame": torch.rand(1, 64, 64, 3),
+        "last_frame": None,
+    }
+    asyncio.run(nodes_video.run_generation("happywan-prime", "auto", params))
+    media = captured["body"]["input"]["media"]
+    assert media[0]["type"] == "first_frame"
+    assert media[0]["url"].startswith("data:image/")
+
+
+def test_run_generation_passes_first_frame_string_through(monkeypatch):
+    import asyncio
+    from nodes import client, config
+
+    captured = {}
+
+    async def fake_create(api_key, workspace_id, region, body):
+        captured["body"] = body
+        return "task-1"
+
+    monkeypatch.setattr(client, "create_task", fake_create)
+    monkeypatch.setattr(config, "get_credentials", lambda name: {"apiKey": "k", "workspaceId": "ws", "region": "cn-beijing"})
+    params = {
+        "api_key_name": "A", "prompt": "p", "resolution": "1080P", "ratio": "adaptive",
+        "duration": 5, "audio": True, "return_last_frame": False, "output_format": "mp4",
+        "watermark": False, "non_blocking": True, "timeout": 1800, "poll_interval": 10.0,
+        "reference_task_type": "auto",
+        "first_frame": "https://x/y.png",
+        "last_frame": None,
+    }
+    asyncio.run(nodes_video.run_generation("happywan-prime", "auto", params))
+    media = captured["body"]["input"]["media"]
+    assert media[0]["url"] == "https://x/y.png"
