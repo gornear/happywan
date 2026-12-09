@@ -27,6 +27,9 @@ REQUEST_TIMEOUT = httpx.Timeout(connect=10.0, read=60.0, write=60.0, pool=10.0)
 # Task states that mean the task will not change again.
 TERMINAL_STATUSES = {"SUCCEEDED", "FAILED", "CANCELED", "UNKNOWN"}
 
+# How many consecutive network errors a poll may hit before the wait gives up.
+MAX_NETWORK_RETRIES = 5
+
 
 class HappyWanError(Exception):
     """An error returned by the Model Studio API, or a failure talking to it."""
@@ -139,9 +142,35 @@ async def wait_for_task(
     import comfy.model_management as model_management
 
     elapsed = 0.0
+    consecutive_network_errors = 0
     while True:
         model_management.throw_exception_if_processing_interrupted()
-        task = await get_task(api_key, workspace_id, region, task_id)
+        try:
+            task = await get_task(api_key, workspace_id, region, task_id)
+        except HappyWanError as exc:
+            # A transient network failure must not kill a task that is still
+            # generating. Retry a bounded number of times before giving up.
+            if exc.code != "NetworkError":
+                raise
+            consecutive_network_errors += 1
+            if consecutive_network_errors > MAX_NETWORK_RETRIES:
+                raise HappyWanError(
+                    "NetworkError",
+                    f"Task {task_id} could not be polled after "
+                    f"{MAX_NETWORK_RETRIES} consecutive network errors: {exc.message}. "
+                    f"The task may still be running; query it later with HappyWan Query Task.",
+                ) from exc
+            LOGGER.warning(
+                "[HappyWan] task %s poll failed (%d/%d): %s",
+                task_id,
+                consecutive_network_errors,
+                MAX_NETWORK_RETRIES,
+                exc.message,
+            )
+            await asyncio.sleep(poll_interval)
+            elapsed += poll_interval
+            continue
+        consecutive_network_errors = 0
         status = task.get("task_status")
         if status == "SUCCEEDED":
             return task

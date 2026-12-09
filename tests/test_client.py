@@ -26,6 +26,66 @@ def test_terminal_statuses():
     assert client.TERMINAL_STATUSES == {"SUCCEEDED", "FAILED", "CANCELED", "UNKNOWN"}
 
 
+def test_wait_for_task_retries_network_errors(monkeypatch):
+    import asyncio
+    import comfy.model_management
+
+    monkeypatch.setattr(comfy.model_management, "throw_exception_if_processing_interrupted", lambda: None)
+
+    calls = {"n": 0}
+
+    async def fake_get_task(api_key, workspace_id, region, task_id):
+        calls["n"] += 1
+        if calls["n"] == 1:
+            raise client.HappyWanError("NetworkError", "connect timeout")
+        return {"task_status": "SUCCEEDED", "video_url": "https://x/y.mp4"}
+
+    monkeypatch.setattr(client, "get_task", fake_get_task)
+    task = asyncio.run(
+        client.wait_for_task("k", "ws", "cn-beijing", "t1", timeout=60, poll_interval=0.01)
+    )
+    assert task["task_status"] == "SUCCEEDED"
+    assert calls["n"] == 2
+
+
+def test_wait_for_task_gives_up_after_repeated_network_errors(monkeypatch):
+    import asyncio
+    import comfy.model_management
+
+    monkeypatch.setattr(comfy.model_management, "throw_exception_if_processing_interrupted", lambda: None)
+
+    async def fake_get_task(api_key, workspace_id, region, task_id):
+        raise client.HappyWanError("NetworkError", "connect timeout")
+
+    monkeypatch.setattr(client, "get_task", fake_get_task)
+    with pytest.raises(client.HappyWanError) as exc:
+        asyncio.run(
+            client.wait_for_task("k", "ws", "cn-beijing", "t1", timeout=60, poll_interval=0.01)
+        )
+    assert exc.value.code == "NetworkError"
+
+
+def test_wait_for_task_does_not_retry_business_errors(monkeypatch):
+    import asyncio
+    import comfy.model_management
+
+    monkeypatch.setattr(comfy.model_management, "throw_exception_if_processing_interrupted", lambda: None)
+
+    calls = {"n": 0}
+
+    async def fake_get_task(api_key, workspace_id, region, task_id):
+        calls["n"] += 1
+        return {"task_status": "FAILED", "code": "InvalidParameter", "message": "bad"}
+
+    monkeypatch.setattr(client, "get_task", fake_get_task)
+    with pytest.raises(client.HappyWanError) as exc:
+        asyncio.run(
+            client.wait_for_task("k", "ws", "cn-beijing", "t1", timeout=60, poll_interval=0.01)
+        )
+    assert exc.value.code == "InvalidParameter"
+    assert calls["n"] == 1
+
+
 def test_create_task_sends_async_header(monkeypatch):
     import asyncio
     import httpx
