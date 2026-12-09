@@ -14,7 +14,7 @@ from comfy_api.latest._input_impl.video_types import VideoFromFile
 
 from . import client, config
 from .constants import DEFAULT_POLL_INTERVAL, DEFAULT_TIMEOUT
-from .nodes_video import _blocked_last_frame, _decode_last_frame
+from .nodes_video import _last_frame_output
 
 LOGGER = logging.getLogger("happywan")
 
