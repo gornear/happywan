@@ -102,3 +102,7 @@ git pull
 
 Then restart ComfyUI. Re-run `pip install -r requirements.txt` when
 `requirements.txt` changes.
+
+## Tested on
+
+This project is developed and tested on **Debian 13**.
